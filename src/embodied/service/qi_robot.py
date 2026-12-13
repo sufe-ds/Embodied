@@ -291,14 +291,11 @@ class QiRobot(RobotPort):
         text = (text or "").strip()
         if not text:
             return
-        if animated:
-            self._call("ALAnimatedSpeech", "say", text)
-            return
         lang = language or "Chinese"
-        if lang != self._tts_language:
+        if (language or not animated) and lang != self._tts_language:
             self._call("ALTextToSpeech", "setLanguage", lang)
             self._tts_language = lang
-        self._call("ALTextToSpeech", "say", text)
+        self._call("ALAnimatedSpeech" if animated else "ALTextToSpeech", "say", text)
 
     def stop_speaking(self) -> None:
         self._call("ALTextToSpeech", "stopAll")
