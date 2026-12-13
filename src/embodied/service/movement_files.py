@@ -1,4 +1,4 @@
-"""动作仓储的文件系统实现：加载 ``Robots/NAO/movements/*.py``。"""
+"""动作仓储的文件系统实现：加载动作目录中的 ``*.py``。"""
 
 from __future__ import annotations
 

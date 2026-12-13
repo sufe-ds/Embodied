@@ -101,7 +101,7 @@ uv run python scripts/nao_vision.py 192.168.2.34
 
 `discover` 支持 `--robot {all,nao,pi}`，默认 `all` 并行扫描两类并分节报告。省略目标时扫描本机 IPv4 `/24`、已配置 NAO 与 TonyPi IP 所在 `/24`。NAO 是端口/SSH 标识候选；TonyPi 必须通过 RPC echo，视频端口只作为附加状态。JSON 推荐读 `groups` 和 `counts`，扁平 `robots` 保留兼容。退出码为 0（任一类型发现）、1（全部未发现）、2（参数或网络错误）。每种扫描最多 4096 个地址，仅支持 IPv4。
 
-NAO 动作数据来自独立的外部目录，不会由 `uv build` 自动打包进 wheel。
+NAO 动作数据位于源码仓库根的 `movements/`，不会由 `uv build` 自动打包进 wheel；wheel 安装后需显式配置 `EMBODIED_MOVEMENTS_DIR`。
 
 ## 配置要点
 
@@ -120,7 +120,7 @@ NAO 动作数据来自独立的外部目录，不会由 `uv build` 自动打包�
 - `EMBODIED_ENABLE_ESCAPE_HATCH` / `EMBODIED_ALLOWED_SERVICES`：NAO 低层调用开关与服务白名单。
 - `EMBODIED_LOG_LEVEL`：日志级别。
 
-默认动作目录由 `default_movement_dir()` 计算为 `Path(config.py).resolve().parents[5] / "movements"`。该路径对应项目原始布局中的 `Robots/NAO/movements`，不是当前仓库内的目录。移动或单独检出本项目时，应显式配置 `EMBODIED_MOVEMENTS_DIR`，或恢复兼容的目录布局。
+默认动作目录由 `default_movement_dir()` 从本文件位置逐级向上查找同时包含 `pyproject.toml` 与 `movements/` 的目录，因此源码 checkout 下默认指向仓库根的 `movements/`，不依赖固定祖先层级，任意目录深度都不会越界。wheel 不包含动作数据，安装后应显式配置 `EMBODIED_MOVEMENTS_DIR`。
 
 ## 开发约定
 

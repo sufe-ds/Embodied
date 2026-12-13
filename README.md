@@ -157,7 +157,7 @@ Pi 模式不会注册 NAO 的说话、关节弧度、米/弧度移动、LabVIEW 
 - `EMBODIED_PI_TIMEOUT_S`：TonyPi RPC/视频 HTTP 超时。
 - `EMBODIED_HOST` / `EMBODIED_PORT` / `EMBODIED_MCP_PATH`：服务监听。
 - `EMBODIED_DRY_RUN`：不连接机器人，使用所选类型的假实现。
-- `EMBODIED_MOVEMENTS_DIR`：NAO 动作模块目录（默认 `Robots/NAO/movements`）。
+- `EMBODIED_MOVEMENTS_DIR`：NAO 动作模块目录（默认源码仓库根目录下的 `movements/`；安装后需显式配置）。
 - `EMBODIED_API_TOKEN`：设置后对 `/api`、`/mcp` 强制 `Authorization: Bearer`。
 - `EMBODIED_ENABLE_ESCAPE_HATCH` / `EMBODIED_ALLOWED_SERVICES`：NAOqi 逃生舱开关与白名单。
 
