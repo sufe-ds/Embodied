@@ -1,6 +1,6 @@
 """领域函数：把 LabVIEW 动作数据展平为关节轨迹。
 
-``Robots/NAO/movements/*.py`` 中每个动作的 ``movements`` 结构为：
+动作目录中每个 ``*.py`` 模块的 ``movements`` 结构为：
 ``[jointName, [[time, angle, handle_in, handle_out], ...]]``。
 展平后即为 ``ALMotion.angleInterpolationBezier(names, times, angles)`` 的参数。
 本函数是纯函数，与具体机器人无关。

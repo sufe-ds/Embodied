@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
 from embodied.domain.errors import UnknownMovementError
@@ -32,6 +34,13 @@ def test_load_move1_shape(repo: FileMovementRepository) -> None:
     assert len(movement.names) == len(movement.times) == len(movement.angles)
     assert len(movement.times[0]) == len(movement.angles[0])
     assert len(movement.angles[0][0]) == 3
+
+
+def test_missing_directory_yields_empty(tmp_path: Path) -> None:
+    repo = FileMovementRepository(tmp_path / "missing")
+
+    assert repo.names() == []
+    assert repo.list() == []
 
 
 def test_list_includes_known_moves(repo: FileMovementRepository) -> None:

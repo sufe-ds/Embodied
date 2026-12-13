@@ -9,13 +9,32 @@ from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-def default_movement_dir() -> Path:
-    """默认动作目录：Robots/NAO/movements。
+def _find_source_movements_dir(module_file: Path) -> Path | None:
+    """向上查找包含本模块源码与 ``movements/`` 的仓库根动作目录。"""
+    for candidate in module_file.parents:
+        movements = candidate / "movements"
+        if (
+            (candidate / "pyproject.toml").is_file()
+            and movements.is_dir()
+            and module_file.is_relative_to(candidate / "src")
+        ):
+            return movements
+    return None
 
-    本文件位于 ``.../projects/Embodied/src/embodied/service/config.py``，
-    ``parents[5]`` 即 ``Robots/NAO``。
+
+def default_movement_dir() -> Path:
+    """默认动作目录：源码 checkout 中位于仓库根的 ``movements/``。
+
+    从本模块位置逐级向上查找源码仓库根（要求本模块位于其 ``src/`` 下），不依赖
+    固定祖先层级；找不到时（例如安装后的 wheel 不包含动作数据）回退到包目录内
+    一个不会存在的路径，避免默认使用当前工作目录或宿主项目目录，因为它们中的
+    Python 动作文件会被 ``importlib`` 执行。
     """
-    return Path(__file__).resolve().parents[5] / "movements"
+    module_file = Path(__file__).resolve()
+    source_movements = _find_source_movements_dir(module_file)
+    if source_movements is not None:
+        return source_movements
+    return module_file.parent / "movements"
 
 
 DEFAULT_ALLOWED_SERVICES = [
