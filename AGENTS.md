@@ -204,3 +204,17 @@ uv run python -m pytest
 - NAO 运动接口使用米、弧度和关节角；TonyPi 使用离散动作组、步态次数和舵机脉宽。两者都会造成真实硬件动作，视觉模式还可能自主运动。真实机器人验证前先使用 dry-run，确保周围空间安全，并保留独立的物理急停手段。
 - 网络发现会主动连接目标地址的 9559、22、9030、8080，并向 9030 发送只读 RPC echo；只扫描有权测试的网络。
 - 生产运行方式是由 `embodied serve` 启动 Uvicorn；仓库没有进程守护、TLS 终止、反向代理或多 worker 部署方案。远程访问还需自行配置防火墙，MCP HTTP 客户端连接 `/mcp/`，stdio 客户端可按 README 使用 `fastmcp-remote` 桥接。
+
+## Agent skills
+
+### Issue tracker
+
+issue 与 spec 以 GitHub Issues 形式记录在本仓库（`sufe-ds/Embodied`），通过 `gh` CLI 操作。详见 `docs/agents/issue-tracker.md`。
+
+### Triage labels
+
+沿用五个标准 triage 标签（`needs-triage`、`needs-info`、`ready-for-agent`、`ready-for-human`、`wontfix`）。详见 `docs/agents/triage-labels.md`。
+
+### Domain docs
+
+单上下文（single-context）：根目录 `GLOSSARY.md` + `docs/adr/`。详见 `docs/agents/domain.md`。
